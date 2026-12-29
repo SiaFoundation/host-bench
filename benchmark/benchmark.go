@@ -119,7 +119,7 @@ func contractDuration(currentHeight uint64, prices proto4.HostPrices, settings p
 	if proofHeight <= prices.TipHeight {
 		priceDuration = duration
 	} else {
-		priceDuration = proofHeight - prices.TipHeight
+		priceDuration = proofHeight + proto4.ProofWindow - prices.TipHeight
 	}
 	return
 }
